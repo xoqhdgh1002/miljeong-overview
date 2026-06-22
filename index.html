@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>밀정 곳간 — 역할 안내</title>
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0f141d; --panel:#131a24; --panel2:#192230;
+    --line:#243040; --ink:#e6edf3; --dim:#8b9bb0; --faint:#5d6b7e;
+    --gold:#d9a441; --gold-dim:#8a6c2e; --cyan:#4fd1c5; --rose:#e06c75;
+    --green:#6fcf97; --violet:#a78bfa; --blue:#5aa9ff;
+    --mono:'SFMono-Regular',ui-monospace,'JetBrains Mono','Consolas',monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 80% -10%, rgba(217,164,65,.08), transparent 60%),
+      radial-gradient(700px 500px at -10% 20%, rgba(79,209,197,.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:48px 24px 80px}
+
+  /* HERO */
+  .hero{
+    border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    background:linear-gradient(135deg,var(--panel2),var(--panel));
+    position:relative; padding:40px 40px 34px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(255,255,255,.012) 38px,rgba(255,255,255,.012) 39px);
+  }
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim);
+    padding:5px 12px; border-radius:999px; background:rgba(217,164,65,.06)}
+  .hero h1{margin:18px 0 6px; font-size:42px; letter-spacing:-.02em}
+  .hero h1 .eye{font-size:40px}
+  .hero .sub{color:var(--dim); font-size:17px; max-width:760px}
+  .hero .path{margin-top:18px; font-family:var(--mono); font-size:12.5px; color:var(--faint);
+    background:#0a0f17; border:1px solid var(--line); border-radius:8px; padding:8px 12px; display:inline-block}
+
+  /* IDENTITY GRID */
+  .idgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px}
+  .idcard{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .idcard .k{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+  .idcard .v{margin-top:4px; font-size:15px; font-weight:600}
+  .idcard .v.small{font-size:13px; font-weight:500; color:var(--dim)}
+
+  /* SECTION */
+  .sec{margin-top:46px}
+  .sec h2{font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan);
+    margin:0 0 16px; display:flex; align-items:center; gap:10px}
+  .sec h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+  .lead{color:var(--dim); margin:-6px 0 18px; max-width:820px}
+
+  /* 4 SCROLLS */
+  .scrolls{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .scroll{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--gold-dim);
+    border-radius:10px; padding:16px 18px}
+  .scroll .name{font-family:var(--mono); font-size:13px; color:var(--gold); font-weight:600}
+  .scroll .desc{color:var(--dim); font-size:13.5px; margin-top:6px}
+
+  /* PIPELINE */
+  .pipe{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; gap:0}
+  .stage{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px}
+  .stage .tag{font-family:var(--mono); font-size:11px; letter-spacing:.08em; padding:3px 8px;
+    border-radius:6px; display:inline-block}
+  .t-collect{background:rgba(90,169,255,.12); color:var(--blue); border:1px solid rgba(90,169,255,.3)}
+  .t-back{background:rgba(167,139,250,.12); color:var(--violet); border:1px solid rgba(167,139,250,.3)}
+  .t-front{background:rgba(111,207,151,.12); color:var(--green); border:1px solid rgba(111,207,151,.3)}
+  .stage h3{margin:10px 0 6px; font-size:16px}
+  .stage p{margin:0; color:var(--dim); font-size:13px}
+  .stage code{font-family:var(--mono); font-size:11.5px; color:var(--ink); background:#0a0f17;
+    padding:1px 5px; border-radius:4px}
+  .arrow{display:flex; align-items:center; justify-content:center; color:var(--faint); font-size:22px; padding:0 6px}
+
+  /* STATS */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .stat{background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:12px; padding:18px; text-align:center}
+  .stat .n{font-size:30px; font-weight:700; font-family:var(--mono); letter-spacing:-.02em}
+  .stat .l{font-size:12px; color:var(--dim); margin-top:4px}
+  .stat .s{font-size:11px; color:var(--faint); margin-top:2px}
+  .stat.gold .n{color:var(--gold)} .stat.cyan .n{color:var(--cyan)}
+  .stat.violet .n{color:var(--violet)} .stat.green .n{color:var(--green)}
+
+  /* DB / TABLE */
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  table{width:100%; border-collapse:collapse; font-size:13px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .panel .hd{padding:12px 16px; border-bottom:1px solid var(--line); font-weight:600; font-size:13px}
+  .panel .hd .mono{font-family:var(--mono); color:var(--faint); font-weight:400; font-size:11px}
+  td,th{padding:8px 16px; text-align:left; border-bottom:1px solid rgba(36,48,64,.5)}
+  th{color:var(--faint); font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:500}
+  tr:last-child td{border-bottom:none}
+  td.mono{font-family:var(--mono); color:var(--cyan); font-size:12px}
+
+  /* DIR TREE */
+  .tree{font-family:var(--mono); font-size:13px; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:18px 22px; color:var(--dim); line-height:1.85}
+  .tree .d{color:var(--gold)} .tree .star{color:var(--cyan)} .tree .c{color:var(--faint)}
+
+  /* RULES */
+  .rules{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .rule{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+    display:flex; gap:12px; align-items:flex-start}
+  .rule .ic{font-size:18px; flex-shrink:0; margin-top:1px}
+  .rule .t{font-weight:600; font-size:14px}
+  .rule .d{color:var(--dim); font-size:13px; margin-top:2px}
+
+  /* SCOPE */
+  .scope{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .scope .box{border-radius:12px; padding:18px; border:1px solid var(--line); background:var(--panel)}
+  .scope .box.in{border-left:3px solid var(--green)}
+  .scope .box.out{border-left:3px solid var(--rose)}
+  .scope h4{margin:0 0 10px; font-size:14px; display:flex; align-items:center; gap:8px}
+  .scope ul{margin:0; padding-left:18px; color:var(--dim); font-size:13.5px}
+  .scope li{margin:5px 0}
+
+  .foot{margin-top:50px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint);
+    font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+
+  @media(max-width:820px){
+    .idgrid,.stats,.pipe,.scrolls,.rules,.scope,.twocol{grid-template-columns:1fr}
+    .pipe .arrow{transform:rotate(90deg); padding:4px 0}
+    .hero h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="badge">🕵️ openclaw 운영 곳간 · 페르소나 에이전트</span>
+    <h1><span class="eye">🕵️</span> 밀정 (密偵)</h1>
+    <p class="sub">
+      이 곳간은 일반 코드 저장소가 아닙니다. <b>하인장(메인 에이전트) 휘하의 격리된 페르소나 하인</b>이
+      거주하며 운영하는 작업 공간으로, 단 하나의 본분 —
+      <b style="color:var(--gold)">CERN 연기금(Pension Fund) 네트워크를 조사하고 단일 지도로 시각화·유지보수</b> — 을 봉행합니다.
+    </p>
+    <span class="path">~/.openclaw/miljeong-workspace/</span>
+
+    <div class="idgrid">
+      <div class="idcard"><div class="k">이름</div><div class="v">밀정 🕵️</div></div>
+      <div class="idcard"><div class="k">소속</div><div class="v small">하인장 휘하 / openclaw</div></div>
+      <div class="idcard"><div class="k">운영자</div><div class="v">봉호 태 주인님</div></div>
+      <div class="idcard"><div class="k">응대</div><div class="v small">한국어 표준 존댓말</div></div>
+    </div>
+  </div>
+
+  <!-- 페르소나 거버넌스 -->
+  <div class="sec">
+    <h2>페르소나 거버넌스 — 4개 서책</h2>
+    <p class="lead">어떤 작업이든 이 4개 문서가 페르소나·행동 규약을 규정하며 최우선합니다.</p>
+    <div class="scrolls">
+      <div class="scroll"><div class="name">IDENTITY.md</div>
+        <div class="desc">이름(밀정 🕵️)·역할·주관 영역. CERN Pension Fund 네트워크 맵 담당.</div></div>
+      <div class="scroll"><div class="name">SOUL.md</div>
+        <div class="desc">행동 원칙 — 충실하되 의견 있음, <b>추정과 확정을 엄히 구분</b>, 본분 밖은 하인장에 핸드오프.</div></div>
+      <div class="scroll"><div class="name">AGENTS.md</div>
+        <div class="desc">응답 범위·거절 라인·보안 정책·통지 규약. 허가된 주인님만 응답.</div></div>
+      <div class="scroll"><div class="name">USER.md</div>
+        <div class="desc">주인님 정보 + 한국어 용어집(곳간·서신·상신·분부·봉행…) — 괄호 안 기술 개념만 의미.</div></div>
+    </div>
+  </div>
+
+  <!-- 본분 / 3계층 -->
+  <div class="sec">
+    <h2>단일 본분 — cern-pension-network/ (3계층 추적 시스템)</h2>
+    <p class="lead">
+      2026-06-15, "백엔드 없는 단일 페이지"에서 <b>수집 → 백엔드(저장·추적) → 프론트(API 표시)</b> 구조로 재편.
+      연기금 거버넌스·인물·자금흐름·외부기관 관계를 <b>시계열로 추적</b>합니다.
+    </p>
+    <div class="pipe">
+      <div class="stage">
+        <span class="tag t-collect">collectors/</span>
+        <h3>수집</h3>
+        <p><code>collect.py</code> — cern-sso 스킬을 래핑한 <b>read-only</b> 어댑터가 PF 명부·행사를 훑어 그래프를 additive 병합·diff.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag t-back">backend/</span>
+        <h3>백엔드</h3>
+        <p>FastAPI + SQLite <code>tracker.db</code>. 매 수집을 <b>append-only</b>로 쌓고 직전과 diff. <b>localhost:8077 전용</b>.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag t-front">frontend/</span>
+        <h3>프론트</h3>
+        <p>vis-network 뷰(관계망·조직도·연표·자금흐름·추세). 데이터를 <b>API로 fetch</b>, 오프라인 standalone export 가능.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 현재 그래프 규모 -->
+  <div class="sec">
+    <h2>현재 지도 규모</h2>
+    <div class="stats">
+      <div class="stat gold"><div class="n">136 / 188</div><div class="l">최신 스냅샷 노드 / 관계</div><div class="s">tracker.db 마지막 스냅샷</div></div>
+      <div class="stat cyan"><div class="n">134 / 186</div><div class="l">baseline seed</div><div class="s">graph.json (무결성 통과)</div></div>
+      <div class="stat violet"><div class="n">5</div><div class="l">수집 실행</div><div class="s">collection_runs · 스냅샷 2</div></div>
+      <div class="stat green"><div class="n">82</div><div class="l">재무지표 시계열</div><div class="s">fund_metrics · 변동 20건</div></div>
+    </div>
+  </div>
+
+  <!-- DB 스키마 + 데이터 흐름 -->
+  <div class="sec">
+    <h2>추적 DB &amp; 산출물</h2>
+    <div class="twocol">
+      <div class="panel">
+        <div class="hd">DB 스키마 <span class="mono">data/tracker.db · append-only</span></div>
+        <table>
+          <tr><th>테이블</th><th>의미</th></tr>
+          <tr><td class="mono">collection_runs</td><td>수집 실행 로그 (status/trigger/counts)</td></tr>
+          <tr><td class="mono">graph_snapshots</td><td>시점별 전체 그래프 (hash 동일 시 생략)</td></tr>
+          <tr><td class="mono">entity_changes</td><td>노드/엣지 add·remove·modify diff</td></tr>
+          <tr><td class="mono">fund_metrics</td><td>재무지표 시계열 (key,year upsert)</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="hd">주요 산출물</div>
+        <table>
+          <tr><th>파일</th><th>역할</th></tr>
+          <tr><td class="mono">graph.json</td><td>baseline seed (정본 134/186)</td></tr>
+          <tr><td class="mono">…-standalone.html</td><td>오프라인 배포본 (전부 인라인)</td></tr>
+          <tr><td class="mono">FUND-RESEARCH-AtoH.md</td><td>심층 조사 (가설 A–H)</td></tr>
+          <tr><td class="mono">INVESTIGATION-STRATEGY.md</td><td>가설→소스 운영 매뉴얼</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 디렉토리 지도 -->
+  <div class="sec">
+    <h2>곳간 디렉토리 지도</h2>
+    <div class="tree">
+miljeong-workspace/
+├─ <span class="c">IDENTITY · SOUL · AGENTS · USER .md</span>  <span class="c"># 페르소나 4서책</span>
+├─ <span class="c">CLAUDE.md · MEMORY.md · TOOLS.md</span>      <span class="c"># 운영 규약 · 장부</span>
+├─ <span class="d star">cern-pension-network/</span>   <span class="c"># ★ 주관 산출물 (단일 본분)</span>
+│   ├─ <span class="d">collectors/</span>   <span class="c">read-only 수집</span>
+│   ├─ <span class="d">backend/</span>      <span class="c">FastAPI + SQLite tracker.db</span>
+│   ├─ <span class="d">frontend/</span>     <span class="c">vis-network 뷰</span>
+│   ├─ <span class="d">data/</span>         <span class="c">graph.json · tracker.db · 원자료 PDF</span>
+│   └─ <span class="d">scripts/ systemd/ legacy/</span>
+├─ <span class="d">memory/</span> + MEMORY.md       <span class="c"># 누적 장부</span>
+├─ <span class="d">references/</span>             <span class="c"># 조사 참조</span>
+└─ <span class="d">user</span> → /u/user/taebh    <span class="c"># 주인님 홈 심볼릭링크</span>
+    </div>
+  </div>
+
+  <!-- 운영 규약 -->
+  <div class="sec">
+    <h2>운영 규약</h2>
+    <div class="rules">
+      <div class="rule"><div class="ic">🔒</div><div><div class="t">read-only 수집</div>
+        <div class="d">쓰기·외부 발신은 주인님 분부 전까지 금지. GET 취합만.</div></div></div>
+      <div class="rule"><div class="ic">🏠</div><div><div class="t">localhost 전용</div>
+        <div class="d">백엔드는 127.0.0.1 바인딩. 수집 데이터·맵 외부 노출 금지.</div></div></div>
+      <div class="rule"><div class="ic">📡</div><div><div class="t">생존 보고 의무</div>
+        <div class="d">폴링·장시간 수집은 변동 없어도 정기 1줄 상신. "변동 없으면 침묵" 금지.</div></div></div>
+      <div class="rule"><div class="ic">⚖️</div><div><div class="t">추정 ↔ 확정 구분</div>
+        <div class="d">≥2 소스 교차검증=확정, 단일=추정. 모든 노드·엣지 출처 보존.</div></div></div>
+    </div>
+  </div>
+
+  <!-- 응답 범위 -->
+  <div class="sec">
+    <h2>응답 범위 — 본분과 경계</h2>
+    <div class="scope">
+      <div class="box in">
+        <h4>✅ 봉행 (본분 안)</h4>
+        <ul>
+          <li>연기금 거버넌스 기구·인물·외부기관 관계 수집·정리</li>
+          <li>자금흐름·적립률·SIP·운용사·ESG 재무 조사</li>
+          <li>네트워크 맵(HTML)·graph.json 유지보수·갱신</li>
+          <li>가설→조사 전략 추천</li>
+        </ul>
+      </div>
+      <div class="box out">
+        <h4>↪️ 하인장에 핸드오프 (본분 밖)</h4>
+        <ul>
+          <li>일반 잡담·분석 코드·CI 빌드</li>
+          <li>인증 없는 외부 시스템 쓰기 작업</li>
+          <li>이메일·메시지 등 외부 발신 (주인님 윤허 전)</li>
+          <li>연기금과 무관한 도메인 요청</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>🕵️ 밀정 곳간 — 역할 안내 아티팩트</span>
+    <span>출처: IDENTITY/SOUL/AGENTS/USER.md · CLAUDE.md · cern-pension-network/ · tracker.db</span>
+  </div>
+
+</div>
+</body>
+</html>
