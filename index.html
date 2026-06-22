@@ -101,7 +101,8 @@
 
   /* DIR TREE */
   .tree{font-family:var(--mono); font-size:13px; background:var(--panel); border:1px solid var(--line);
-    border-radius:12px; padding:18px 22px; color:var(--dim); line-height:1.85}
+    border-radius:12px; padding:18px 22px; color:var(--dim); line-height:1.85;
+    white-space:pre; overflow-x:auto}
   .tree .d{color:var(--gold)} .tree .star{color:var(--cyan)} .tree .c{color:var(--faint)}
 
   /* RULES */
@@ -238,8 +239,7 @@
   <!-- 디렉토리 지도 -->
   <div class="sec">
     <h2>곳간 디렉토리 지도</h2>
-    <div class="tree">
-miljeong-workspace/
+    <div class="tree">miljeong-workspace/
 ├─ <span class="c">IDENTITY · SOUL · AGENTS · USER .md</span>  <span class="c"># 페르소나 4서책</span>
 ├─ <span class="c">CLAUDE.md · MEMORY.md · TOOLS.md</span>      <span class="c"># 운영 규약 · 장부</span>
 ├─ <span class="d star">cern-pension-network/</span>   <span class="c"># ★ 주관 산출물 (단일 본분)</span>
